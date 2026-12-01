@@ -1,8 +1,8 @@
 return {
     {
         "darkvoid-theme/darkvoid.nvim", 
-        lazy = false, 
-        priority = 1000, 
+        lazy = true, 
+        -- priority = 1000, 
         config = function() 
             require("darkvoid").setup({
                 transparent = true,
@@ -10,6 +10,7 @@ return {
             })
             vim.cmd.colorscheme("darkvoid") 
 
+            --[[
             -- local tactical_color = "#b58900" 
 
             local tactical_color = "#859900" 
@@ -36,7 +37,30 @@ return {
             for _, group in ipairs(military_groups) do
                 pcall(vim.api.nvim_set_hl, 0, group, { fg = tactical_color })
             end
+            ]]
         end
+    },
+
+    {
+        "projekt0n/github-nvim-theme",
+        name = "github-theme",
+        lazy = false,
+        priority = 1000,
+        config = function()
+            require("github-theme").setup({
+                options = {
+                    transparent = true,
+                    styles = {
+                        comments = "italic",
+                        keywords = "NONE",
+                        types = "NONE",
+                        functions = "NONE",
+                    },
+                },
+            })
+
+            vim.cmd("colorscheme github_dark_default")
+        end,
     },
 
     {
