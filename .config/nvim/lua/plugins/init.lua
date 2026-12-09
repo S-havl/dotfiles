@@ -1,5 +1,23 @@
 return {
     {
+        "blazkowolf/gruber-darker.nvim",
+        lazy = false,
+        priority = 1000,
+        config = function()
+            require("gruber-darker").setup({
+                bold = true,
+                italic = {
+                    strings = false,
+                    comments = false,
+                    operators = false,
+                    folds = true,
+                },
+            })
+            vim.cmd.colorscheme("gruber-darker")
+        end,
+    },
+
+    {
         "darkvoid-theme/darkvoid.nvim", 
         lazy = true, 
         -- priority = 1000, 
@@ -44,14 +62,14 @@ return {
     {
         "projekt0n/github-nvim-theme",
         name = "github-theme",
-        lazy = false,
-        priority = 1000,
+        lazy = true,
+        -- priority = 1000,
         config = function()
             require("github-theme").setup({
                 options = {
                     transparent = true,
                     styles = {
-                        comments = "italic",
+                        comments = "NONE",
                         keywords = "NONE",
                         types = "NONE",
                         functions = "NONE",
@@ -110,6 +128,16 @@ return {
             end
 
             vim.lsp.enable(servers)
+        end,
+    },
+
+    {
+        "windwp/nvim-autopairs",
+        event = "InsertEnter",
+        config = function()
+            require("nvim-autopairs").setup({
+                check_ts = true,
+            })
         end,
     },
 
